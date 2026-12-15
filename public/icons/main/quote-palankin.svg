@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 188" fill="none">
+<defs>
+ <linearGradient id="g" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFF0B9"/><stop offset=".36" stop-color="#D8B572"/><stop offset=".7" stop-color="#906233"/><stop offset="1" stop-color="#E7C47E"/></linearGradient>
+ <linearGradient id="r" x2=".9" y2="1"><stop stop-color="#9E4851"/><stop offset=".5" stop-color="#732831"/><stop offset="1" stop-color="#351821"/></linearGradient>
+ <linearGradient id="j" x2=".7" y2="1"><stop stop-color="#9DB7A0"/><stop offset=".5" stop-color="#4B8071"/><stop offset="1" stop-color="#214B48"/></linearGradient>
+ <linearGradient id="w" x2="0" y2="1"><stop stop-color="#4B2C25"/><stop offset="1" stop-color="#1D1215"/></linearGradient>
+ <radialGradient id="h"><stop stop-color="#E3BE7655"/><stop offset="1" stop-color="#E3BE7600"/></radialGradient>
+ <pattern id="p" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 8Q8 0 16 8Q8 16 0 8ZM8 0V16" stroke="#D8B572" opacity=".25" stroke-width=".6"/></pattern>
+</defs>
+<ellipse cx="120" cy="87" rx="109" ry="83" fill="url(#h)"/><ellipse cx="120" cy="175" rx="97" ry="7" fill="#080609" opacity=".28"/>
+<!-- lifting poles, with brass caps -->
+<path d="M12 145H228M14 156H226" stroke="#1A1110" stroke-width="8" stroke-linecap="round"/><path d="M12 145H228M14 156H226" stroke="url(#w)" stroke-width="6" stroke-linecap="round"/><path d="M12 143H228M14 154H226" stroke="#D4A66C" stroke-width="1.1"/>
+<g fill="url(#g)" stroke="#56341E"><rect x="7" y="140" width="17" height="10" rx="4"/><rect x="216" y="140" width="17" height="10" rx="4"/><rect x="8" y="151" width="15" height="10" rx="4"/><rect x="217" y="151" width="15" height="10" rx="4"/></g>
+<!-- carriage chamber -->
+<path d="M65 57H175L184 69V141H56V69Z" fill="url(#r)" stroke="url(#g)" stroke-width="2"/>
+<path d="M60 70H180V136H60Z" fill="url(#p)"/>
+<path d="M76 70H164V137H76Z" fill="#24171B" stroke="url(#g)" stroke-width="2"/>
+<path d="M84 73H156V133H84Z" fill="url(#j)" stroke="#9A783E"/>
+<!-- draped embroidered curtains -->
+<path d="M84 73H156Q147 93 130 99Q140 119 156 133H138Q126 119 120 108Q113 121 102 133H84Q101 117 110 99Q93 92 84 73Z" fill="url(#r)" stroke="url(#g)" stroke-width="1.5"/>
+<path d="M87 76Q100 94 120 98Q140 94 153 76M87 130Q105 112 112 99M153 130Q135 112 128 99" stroke="#E7C47E" stroke-width="1.1" opacity=".85"/>
+<path d="M84 75Q120 99 156 75" stroke="#F0D091" stroke-width="2"/><circle cx="120" cy="93" r="3" fill="url(#g)"/>
+<g fill="url(#g)" stroke="#694629"><rect x="61" y="65" width="10" height="77" rx="2"/><rect x="169" y="65" width="10" height="77" rx="2"/><rect x="58" y="129" width="124" height="9" rx="1"/><rect x="48" y="139" width="144" height="10" rx="3"/><rect x="61" y="149" width="118" height="4" rx="1"/></g>
+<!-- curved silk canopy and gold ridge -->
+<path d="M34 60Q72 52 92 29Q108 18 120 24Q132 18 148 29Q168 52 206 60Q201 68 191 69H49Q39 68 34 60Z" fill="url(#r)" stroke="url(#g)" stroke-width="2.5"/>
+<path d="M43 61Q83 53 103 30M197 61Q157 53 137 30M82 65Q106 49 120 29Q134 49 158 65" stroke="url(#g)" stroke-width="1.5"/>
+<path d="M38 63Q120 56 202 63L194 70H46Z" fill="url(#g)" stroke="#6F4D2C"/>
+<path d="M46 71H194" stroke="#E8C889" stroke-width="2" stroke-dasharray="2 4"/>
+<path d="M103 25Q120 13 137 25L130 30H110Z" fill="url(#g)" stroke="#8B633F"/>
+<path d="M120 5Q128 12 120 21Q112 12 120 5Z" fill="url(#j)" stroke="url(#g)" stroke-width="2"/><circle cx="120" cy="23" r="4" fill="url(#g)"/>
+<!-- tassels and lanterns -->
+<g stroke="url(#g)" stroke-width="1.5"><path d="M49 70V85M191 70V85M47 105V114M193 105V114"/><ellipse cx="49" cy="95" rx="8" ry="11" fill="url(#r)"/><ellipse cx="191" cy="95" rx="8" ry="11" fill="url(#r)"/><path d="M49 84V105M191 84V105M44 86Q38 95 44 104M54 86Q60 95 54 104M186 86Q180 95 186 104M196 86Q202 95 196 104"/><path d="M45 114V119M49 114V121M53 114V119M187 114V119M191 114V121M195 114V119"/></g>
+<g fill="url(#g)"><path d="M25 29Q26 35 32 36Q26 37 25 43Q24 37 18 36Q24 35 25 29Z"/><path d="M211 18Q212 24 218 25Q212 26 211 32Q210 26 204 25Q210 24 211 18Z"/><circle cx="29" cy="116" r="1.6"/><circle cx="218" cy="124" r="1.6"/></g>
+</svg>

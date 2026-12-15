@@ -1,0 +1,77 @@
+/* V3.3 — contextual icon sizing; loaded LAST. Never apply photo dimensions to UI icons. */
+:root { --icon-action: 20px; --icon-small: 18px; --icon-nav: 27px; --icon-inline: 24px; --icon-medallion: clamp(70px, 8vw, 100px); }
+img.v3-icon {
+  --icon-size: var(--icon-inline);
+  display: inline-block !important;
+  width: var(--icon-size) !important; height: var(--icon-size) !important;
+  inline-size: var(--icon-size) !important; block-size: var(--icon-size) !important;
+  max-width: var(--icon-size) !important; max-height: var(--icon-size) !important;
+  min-width: 0 !important; min-height: 0 !important;
+  flex: 0 0 var(--icon-size) !important;
+  aspect-ratio: 1 / 1 !important; object-fit: contain !important;
+  margin: 0; padding: 0; vertical-align: middle; pointer-events: none;
+}
+.header .nav a > img.v3-icon, .mobile-nav a > img.v3-icon { --icon-size: var(--icon-nav); }
+.chapter-medallion > img.v3-icon { --icon-size: var(--icon-medallion); }
+.timeline-item > img.v3-icon { --icon-size: 38px; }
+.journey-tile > img.v3-icon.journey-jewel { --icon-size: clamp(60px, 6vw, 84px); }
+.secret-message > img.v3-icon { --icon-size: 80px; }
+/* Action controls always override the decorative scale, including inside .tile/.gallery. */
+:is(button,a.btn) img.v3-icon { --icon-size: var(--icon-action); }
+:is(button,a.btn).small img.v3-icon { --icon-size: var(--icon-small); }
+/* The old .btn position:relative reset the overlay. Restore the corner placement. */
+.member-image > button.photo-zoom {
+  position: absolute; right: 14px; bottom: 14px; z-index: 2;
+  width: 40px; height: 40px; min-width: 40px; min-height: 40px;
+  max-width: 40px; padding: 0; gap: 0;
+  background: #1a1111cc; border: 1px solid #c6a05f99; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.member-image > button.photo-zoom img.v3-icon { --icon-size: 22px; }
+.member-image > button.photo-zoom > span { display: none; } /* also supports an older app.js */
+.btn {
+  display: inline-flex; flex-direction: row; align-items: center; justify-content: center;
+  max-width: 100%; min-width: 0; gap: 7px; padding: 9px 14px;
+  min-height: 44px; height: auto; line-height: 1.45; text-align: center;
+  writing-mode: horizontal-tb; word-break: normal; overflow-wrap: normal; white-space: normal;
+}
+.btn.small { min-height: 38px; padding: 7px 10px; gap: 6px; }
+.btn > span { writing-mode: horizontal-tb; min-width: 0; word-break: normal; overflow-wrap: normal; }
+.actions, .journey-actions, .section-head { min-width: 0; }
+.actions > .btn { flex: 0 1 auto; }
+.form > .btn, .form button[type=submit] { width: 100%; min-height: 46px; }
+.member-info { min-width: 0; }
+.member-info > .btn[data-action=edit-member] {
+  align-self: stretch; justify-content: center; font-size: .84rem;
+  min-height: 40px; padding: 7px 6px; gap: 5px; white-space: nowrap;
+}
+.member-info > .btn[data-action=edit-member] > span { white-space: nowrap; }
+.member-info > .btn[data-action=edit-member] img.v3-icon { --icon-size: 18px; }
+.member-actions { min-width: 0; }
+.member-actions > .btn { max-width: 100%; overflow-wrap: anywhere; }
+.tile-body, .book > div:not(.book-spine), .panel, .form, .form label { min-width: 0; }
+.tile-body .btn[data-action=group-ready], .tile-body .btn[data-action=host-action] { max-width: 100%; }
+.btn[data-action=copy-ledger], .btn[data-action=export-ledger] { min-height: 44px; white-space: nowrap; }
+.chapter-copy { flex: 1 1 auto; min-width: 0; }
+.chapter-medallion { flex: 0 0 auto; min-width: 0; padding: 12px; }
+/* Photo and scene art stays large; the .v3-icon override above never touches it. */
+@media (max-width: 1000px) { :root { --icon-nav: 25px; } }
+@media (max-width: 600px) {
+  :root { --icon-nav: 24px; --icon-medallion: 56px; --icon-action: 18px; --icon-small: 17px; }
+  .btn { min-height: 44px; padding: 8px 11px; }
+  .btn.small { min-height: 40px; padding: 6px 8px; }
+  .member-image > button.photo-zoom { right: 10px; bottom: 10px; width: 44px; height: 44px; min-width: 44px; min-height: 44px; max-width: 44px; padding: 0; }
+  .member-info { padding: 10px; }
+  .member-info > .btn[data-action=edit-member] { font-size: .78rem; padding: 7px 4px; min-height: 44px; gap: 4px; }
+  .member-info > .btn[data-action=edit-member] img.v3-icon { --icon-size: 16px; }
+  .chapter-medallion { padding: 6px; }
+  .journey-tile > img.v3-icon.journey-jewel { --icon-size: 52px; }
+  .timeline-item > img.v3-icon { --icon-size: 32px; }
+  .secret-message > img.v3-icon { --icon-size: 65px; }
+  .btn[data-action=copy-ledger], .btn[data-action=export-ledger] { flex: 1 1 160px; min-height: 44px; }
+}
+@media (max-width: 480px) {
+  main[data-page=kitchen] .grid.four { grid-template-columns: 1fr; }
+  main[data-page=kitchen] .grid.four > .tile > img:not(.v3-icon) { max-height: 190px; }
+}
+@media (max-width: 359px) { .member-grid { grid-template-columns: 1fr; } }

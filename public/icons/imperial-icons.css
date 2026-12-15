@@ -1,0 +1,14 @@
+/* Opt-in only; does not modify the existing layout or business logic. */
+.imperial-icon { display:inline-block; width:2rem; height:2rem; object-fit:contain; flex:none; vertical-align:middle; transition:transform .28s ease,filter .28s ease; }
+.imperial-icon--nav { width:2.4rem; height:2.4rem; }
+.imperial-icon--main { width:clamp(4rem,8vw,6rem); height:clamp(4rem,8vw,6rem); }
+.imperial-icon--ui { width:1.6rem; height:1.6rem; }
+.imperial-action { display:inline-flex; align-items:center; gap:.5rem; }
+@media (hover:hover) { .imperial-action:hover .imperial-icon { transform:translateY(-2px) scale(1.07); filter:drop-shadow(0 0 7px #c6a05f55); } }
+.imperial-action:active .imperial-icon { transform:scale(.94); }
+.imperial-icon--glow { animation:imperial-glow 3.5s ease-in-out infinite; }
+.imperial-icon--float { animation:imperial-float 4s ease-in-out infinite; }
+@keyframes imperial-glow { 0%,100%{filter:drop-shadow(0 0 0 #c6a05f00)} 50%{filter:drop-shadow(0 0 9px #c6a05f77)} }
+@keyframes imperial-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+@media (prefers-reduced-motion:reduce) { .imperial-icon { animation:none!important; transition:none!important; transform:none!important; } }
+@media(max-width:600px){ .imperial-icon--nav{width:1.85rem;height:1.85rem} }

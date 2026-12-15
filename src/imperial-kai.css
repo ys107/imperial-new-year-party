@@ -1,0 +1,33 @@
+/* V3.8 — 全站楷體。最後載入；僅調整字體，不改動活動邏輯。 */
+:root {
+  --imperial-kai: 'DFKai-SB', '標楷體', 'BiauKai', 'Kaiti TC', 'KaiTi', 'STKaiti', 'LXGW WenKai TC', 'AR PL KaitiM Big5', 'Noto Serif TC', serif;
+  --serif: var(--imperial-kai);
+  --sans: var(--imperial-kai);
+  --calligraphy: var(--imperial-kai);
+  --latin: var(--imperial-kai);
+  --number: var(--imperial-kai);
+}
+body { font-family: var(--imperial-kai); font-size: 16px; font-weight: 400; line-height: 1.85; }
+/* 標楷體通常只有 Regular，瀏覽器可合成粗體。 */
+h1, h2, h3, h4, h5, h6 { font-family: var(--imperial-kai); font-weight: 700; }
+.hero h1 { font-weight: 700; }
+.hero h1 .hero-second { font-weight: 700; }
+.hero .sub, .hero .tagline, .chapter p, .paper p, .member-info blockquote { font-weight: 400; }
+.member-info h3, .brand, .journey-meta strong { font-weight: 700; }
+button, input, select, textarea, option, optgroup, dialog, #toast { font-family: var(--imperial-kai); }
+.btn, .form label, .field-label, th, summary { font-weight: 700; }
+.header .nav a, .mobile-nav a { font-weight: 700; }
+.header .nav a { font-size: .96rem; }
+.eyebrow { font-weight: 700; }
+.muted, small { font-weight: 400; }
+.money, .count strong, .hero .date, .journey-tile .journey-number { font-family: var(--imperial-kai); font-weight: 700; font-variant-numeric: tabular-nums; }
+.qp-text, .qp-dismiss { font-family: var(--imperial-kai); }
+.qp-text { font-weight: 400; }
+/* 保留 V3.3 按鈕尺寸、橫排及圖示大小；不變更 icon 與圖片樣式。 */
+@media (min-width: 1001px) and (max-width: 1270px) { .header .nav a { font-size: .82rem; } }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .mobile-nav a span { font-size: .82rem; }
+  .member-info blockquote { font-size: 1.03rem; }
+  .form input:not([type=checkbox]):not([type=radio]):not([type=file]), .form select, .form textarea { font-size: 16px; }
+}
