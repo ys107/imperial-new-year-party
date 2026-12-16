@@ -75,3 +75,34 @@ img.v3-icon {
   main[data-page=kitchen] .grid.four > .tile > img:not(.v3-icon) { max-height: 190px; }
 }
 @media (max-width: 359px) { .member-grid { grid-template-columns: 1fr; } }
+
+/* V4.3 — 聖光照片 1:1 正方形 */
+
+/* 聖光揭曉、歷史輪次及十二色本命圖鑑 */
+.rainbow-stage .portrait-frame {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 照片置中裁切，不拉伸變形 */
+.rainbow-stage .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* 自己已上傳的聖光照片預覽 */
+main[data-page="rainbow"] .panel img.thumb {
+    width: min(180px, 100%);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+}
