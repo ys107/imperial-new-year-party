@@ -7,6 +7,7 @@ const base=CONFIG.supabaseUrl.replace(/\/$/,'');
 let session=null, refreshTask=null, demo=false, demoMember='yushu';
 try{session=JSON.parse(localStorage.getItem(SESSION)||'null')}catch{}
 const imageCache=new Map();
+export function forgetMedia(paths){for(const path of paths){const v=imageCache.get(path);imageCache.delete(path);if(v)Promise.resolve(v).then(url=>{if(url?.startsWith('blob:'))URL.revokeObjectURL(url)}).catch(()=>{});}}
 function clearMedia(){for(const v of imageCache.values())Promise.resolve(v).then(x=>{if(x?.startsWith('blob:'))URL.revokeObjectURL(x)}).catch(()=>{});imageCache.clear()}
 export const isDemo=()=>demo;
 export const hasSession=()=>!!session;
@@ -29,7 +30,7 @@ const demoError=msg=>{throw Error(msg)};
 export async function act(name,p={}){if(!demo)return rpc('party_'+name,p);const d=demoData(),s=d.state,m=PEOPLE.find(x=>x.id===demoMember);let result;
 if(name==='admin_inventory')return adminInventory(d,m);
 if(name==='admin_apply'){result=adminApply(d,m,p);saveDemo(d);clearMedia();return result;}
-switch(name){case 'save_expense':{if(s.locked)demoError('帳冊已封存');let e=p.p;if(e.id&&!d.expenses.some(x=>x.id===e.id&&x.owner===m.id))demoError('僅可編輯自己的支出');result=e.id||uuid();d.expenses=d.expenses.filter(x=>x.id!==result);d.expenses.push({...e,id:result,owner:m.id,group:m.group,created:new Date().toISOString()});break}
+switch(name){case 'reseal_offerings':{if(!m.host)demoError('僅司儀可操作');const g=p.p_group??null;if(g!==null&&!GROUPS.some(x=>x.id===g))demoError('未知組別');if(s.locked||d.transfers.length)demoError('帳冊已封存或已有匯款，不能重新密封');s.groups=g===null?[]:s.groups.filter(x=>x!==g);break;}case 'save_expense':{if(s.locked)demoError('帳冊已封存');let e=p.p;if(e.id&&!d.expenses.some(x=>x.id===e.id&&x.owner===m.id))demoError('僅可編輯自己的支出');result=e.id||uuid();d.expenses=d.expenses.filter(x=>x.id!==result);d.expenses.push({...e,id:result,owner:m.id,group:m.group,created:new Date().toISOString()});break}
 case 'delete_expense':if(s.locked)demoError('帳冊已封存');d.expenses=d.expenses.filter(e=>e.id!==p.p_id||e.owner!==m.id);break;
 case 'group_ready':d.groupReady[m.group]=p.p_ready;break;
 case 'submit_rainbow':if(s.round!==p.p_round||s.finished||s.revealed.includes(s.round))demoError('本輪未開放');d.rainbow=d.rainbow.filter(r=>r.member!==m.id||r.round!==s.round);d.rainbow.push({member:m.id,round:s.round,photo:p.p_photo});break;

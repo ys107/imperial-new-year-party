@@ -76,33 +76,17 @@ img.v3-icon {
 }
 @media (max-width: 359px) { .member-grid { grid-template-columns: 1fr; } }
 
-/* V4.3 — 聖光照片 1:1 正方形 */
-
-/* 聖光揭曉、歷史輪次及十二色本命圖鑑 */
+/* V4.4 complete — square sacred-light frames, even before reveal. */
 .rainbow-stage .portrait-frame {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    padding: 0;
-    box-sizing: border-box;
+  position: relative; display: grid; place-items: center;
+  width: 100%; height: auto; min-width: 0; min-height: 0;
+  aspect-ratio: 1 / 1; padding: 0; box-sizing: border-box; overflow: hidden;
 }
-
-/* 照片置中裁切，不拉伸變形 */
 .rainbow-stage .portrait-frame img {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    object-position: center;
-    display: block;
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; display: block;
 }
-
-/* 自己已上傳的聖光照片預覽 */
 main[data-page="rainbow"] .panel img.thumb {
-    width: min(180px, 100%);
-    height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    object-position: center;
+  width: min(180px, 100%); height: auto; aspect-ratio: 1 / 1;
+  object-fit: cover; object-position: center;
 }
